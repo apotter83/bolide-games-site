@@ -17,7 +17,8 @@ EXPECT_ASPECT = {
 ASPECT_TOL = 0.06        # 6%: covers antialiasing and a designer's minor redraw, not an untrimmed box
 
 errors = []
-OWN_LINKS = ("https://www.youtube.com/@bolidegames", "https://www.youtube.com/watch?v=6ovTwBm0Qi8")
+OWN_LINKS = ("https://www.youtube.com/@bolidegames", "https://www.youtube.com/watch?v=6ovTwBm0Qi8",
+             "https://play.google.com/store/apps/details?id=games.bolide.clancrossing")
 
 class P(HTMLParser):
     def __init__(s): super().__init__(); s.ids=set(); s.title=False; s.lang=None; s.links=[]
@@ -77,7 +78,7 @@ if os.path.exists("index.html"):
         if i not in idx.ids: errors.append(f"index.html: no id={i}")
     if "/privacy" not in idx.links: errors.append("index.html: footer does not link /privacy")
     if "mailto:support@bolide.games" not in idx.links: errors.append("index.html: no contact mailto")
-    for bad in ("store", "discord", "twitter"):
+    for bad in ("discord", "twitter"):  # ("store" went 2026-12-08: Clan Crossing is on Google Play)
         if re.search(bad, open("index.html").read(), re.I): errors.append(f"index.html: mentions '{bad}' (nothing may point at what does not exist)")
 if os.path.exists("privacy.html"):
     pv = page("privacy.html")
