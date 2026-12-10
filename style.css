@@ -29,9 +29,21 @@ a:hover, a:focus-visible { color: var(--black); }
 .nav a { color: var(--black); padding: 10px 18px; font: 700 14px/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; }
 .nav a:hover, .nav a:focus-visible { color: var(--red); }
 .nav a.contact { color: var(--muted); }
+.nav a[aria-current="page"] { color: var(--red); }
+/* Games menu: a <details>, no script (the site has none). While it is open, a see-through layer
+   under the list covers the page, so a tap anywhere else lands on the summary and closes it. */
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; user-select: none; white-space: nowrap; color: var(--black); padding: 10px 18px; font: 700 14px/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px; border: 5px solid transparent; border-bottom: 0; border-top-color: currentColor; }
+.menu[open] summary::after { transform: rotate(180deg); }
+.menu summary:hover, .menu summary:focus-visible, .menu[open] summary { color: var(--red); }
+.menu[open] summary::before { content: ""; position: fixed; inset: 0; z-index: 20; cursor: default; }
+.menu-list { position: absolute; left: 0; top: calc(100% + 10px); z-index: 21; min-width: 230px; display: flex; flex-direction: column; padding: 6px 0; background: var(--white); border-top: 3px solid var(--black); box-shadow: 0 14px 34px rgba(0,0,0,0.16); }
+.nav .menu-list a { padding: 15px 20px; }
 
 /* hero */
-.hero { background: var(--void); background-image: radial-gradient(ellipse at 50% 110%, rgba(198,40,40,0.35) 0%, rgba(12,12,16,0) 55%), linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 100% 100%, 48px 48px, 48px 48px; color: var(--white); text-align: center; }
+.hero, .app-hero { background: var(--void); background-image: radial-gradient(ellipse at 50% 110%, rgba(198,40,40,0.35) 0%, rgba(12,12,16,0) 55%), linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 100% 100%, 48px 48px, 48px 48px; color: var(--white); text-align: center; }
 .hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 30px; padding-block: 128px 120px; }
 .hero h1 { margin: 0; }
 .hero h1 img { width: 640px; filter: drop-shadow(0 10px 28px rgba(0,0,0,0.55)); }
@@ -40,6 +52,7 @@ a:hover, a:focus-visible { color: var(--black); }
 .badge::before, .badge::after { content: ""; width: 40px; height: 3px; background: var(--red-dark); }
 .watch { margin-top: 10px; font: 700 13px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); }
 .watch:hover, .watch:focus-visible { color: var(--white); }
+.store-badge img { width: 188px; }
 .trailer { display: block; width: min(960px, 100%); height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(255,255,255,0.12); margin-top: 12px; }
 
 /* sections */
@@ -62,7 +75,9 @@ a:hover, a:focus-visible { color: var(--black); }
 .game .meta { display: flex; flex-direction: column; gap: 8px; }
 .game .meta .platform { color: var(--muted); }
 .game .meta .status { color: var(--red); }
-.game .link { white-space: nowrap; }  /* "Google Play" on one line: its column is ~100px wide */
+.game .link { display: flex; flex-direction: column; gap: 12px; white-space: nowrap; }  /* "Google Play" on one line: its column is ~100px wide */
+.game h3 a { color: var(--black); }
+.game h3 a:hover, .game h3 a:focus-visible { color: var(--red); }
 .about .wrap { padding-block: 104px 0; }
 .about p { max-width: 65ch; margin: 24px 0 0; font-size: 18px; color: var(--ink); }
 
@@ -82,6 +97,61 @@ a:hover, a:focus-visible { color: var(--black); }
 .prose article { max-width: 65ch; }
 .prose h2 { margin: 40px 0 12px; font: 800 20px/1.2 var(--display); letter-spacing: -0.02em; }
 .prose p { margin: 0 0 16px; color: var(--ink); font-size: 17px; }
+
+/* game pages: key art, then a store-page head (icon, name, where to get it), the trailer,
+   a sideways strip of shots, then the description beside an information list */
+.app-hero { text-align: left; }
+.app-art { position: relative; }
+.app-art img { width: 100%; height: clamp(220px, 42.9vw, 680px); object-fit: cover; object-position: 30% 80%; }  /* 42.9vw = the art's own shape; past 680px tall it crops to the clan, whose feet sit low */
+.app-art.wide img { height: clamp(190px, 30vw, 680px); object-position: 50% 50%; }
+.app-art::after { content: ""; position: absolute; inset: auto 0 0; height: 28%; background: linear-gradient(rgba(12,12,16,0), var(--void)); pointer-events: none; }
+.app-art.wide::after { height: 22%; }
+.app-art.wide + .app-head { margin-top: 28px; }  /* this art has the title painted on it: keep clear of it */
+.app-head { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; margin-top: -40px; }
+.app-icon { width: 128px; border-radius: 22%; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+.app-head h1 { margin: 0; font: 800 46px/1.05 var(--display); letter-spacing: -0.04em; }
+.app-head .sub { margin: 8px 0 12px; font: 500 22px/1.3 var(--body); color: #e4e4e4; text-wrap: balance; }
+.app-head .by { margin: 0; color: var(--grey); }
+.get { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.get .soon { color: var(--grey); }
+.app-trailer { display: flex; justify-content: center; padding-block: 56px 104px; }
+.strip { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 32px max(var(--gutter), calc((100% - var(--content)) / 2)) 18px; scroll-padding-inline: max(var(--gutter), calc((100% - var(--content)) / 2)); }
+.strip img { flex: 0 0 auto; width: 640px; aspect-ratio: 16 / 9; scroll-snap-align: start; background: var(--void); border-radius: 10px; }
+.cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 80px; align-items: start; }
+.desc .h-display, .info .h-display { margin-bottom: 28px; }
+.desc .lead { margin: 0 0 18px; font: 500 26px/1.3 var(--body); color: var(--black); text-wrap: balance; }
+.desc p, .desc li { max-width: 65ch; color: var(--ink); font-size: 17px; text-wrap: pretty; }
+.desc p { margin: 0 0 16px; }
+.desc ul { margin: 0 0 16px; padding-left: 1.2em; }
+.desc li { margin-bottom: 8px; }
+.desc h3, .info h3, .kit > h3 { margin: 36px 0 10px; font: 800 14px/1.2 var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); }
+.info dl { margin: 0; border-top: 3px solid var(--black); }
+.info dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+.info dt { font: 700 12px/1.6 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.info dd { margin: 0; }
+.next-game a { display: flex; flex-direction: column; gap: 10px; padding-block: 36px; border-top: 3px solid var(--black); border-bottom: 1px solid var(--hairline); color: var(--black); }
+.next-game .label { color: var(--muted); }
+.next-game .next-name { font: 800 30px/1.1 var(--display); letter-spacing: -0.03em; }
+.next-game a:hover .next-name, .next-game a:focus-visible .next-name { color: var(--red); }
+
+/* press */
+.press .wrap { padding-block: 72px 0; }
+.press h1 { margin: 0 0 16px; font: 800 38px/1.05 var(--display); letter-spacing: -0.04em; }
+.press .intro { max-width: 65ch; margin: 0 0 24px; font-size: 18px; color: var(--ink); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.kit { padding-top: 72px; }
+.kit-head { display: flex; align-items: center; gap: 24px; padding-bottom: 24px; border-bottom: 3px solid var(--black); }
+.kit-head .app-icon { width: 88px; box-shadow: none; }
+.kit h2 { margin: 0 0 10px; font: 800 28px/1.1 var(--display); letter-spacing: -0.03em; }
+.kit > h3 { margin-top: 48px; }
+.hint { margin: 0; color: var(--muted); }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px 24px; margin-top: 18px; }
+.dl-grid a { display: flex; flex-direction: column; gap: 10px; color: var(--black); font: 700 12px/1.4 var(--body); letter-spacing: 0.08em; text-transform: uppercase; }
+.dl-grid a:hover, .dl-grid a:focus-visible { color: var(--red); }
+.dl-grid img, .dl-logo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--void); }
+.dl-logo { display: flex; align-items: center; justify-content: center; padding: 24px; }
+.dl-logo img { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; background: none; }
+.dl-logo .icon-sm { width: 42%; border-radius: 22%; }
 
 /* phone */
 @media (max-width: 900px) {
@@ -105,8 +175,37 @@ a:hover, a:focus-visible { color: var(--black); }
   .game h3 { font-size: 20px; }
   .game .meta { flex-direction: row; justify-content: space-between; }
   .about p { font-size: 16px; }
+  .nav a.contact { display: none; }  /* the footer has the address */
+  .nav a, .menu summary { padding: 12px 9px; font-size: 12px; letter-spacing: 0.1em; }
+  .menu summary::after { margin-left: 6px; }
+  .menu-list { min-width: 210px; }
+  .game .link { flex-direction: row; gap: 24px; }
+  .app-head { grid-template-columns: auto 1fr; gap: 18px; margin-top: -36px; }
+  .app-icon { width: 80px; }
+  .app-head h1 { font-size: 27px; }
+  .app-head .sub { margin: 4px 0 8px; font-size: 16px; }
+  .app-head .by { font-size: 11px; letter-spacing: 0.1em; }
+  .get { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .store-badge img { width: 168px; }
+  .app-trailer { padding-block: 28px 52px; }
+  .strip { gap: 12px; padding-top: 20px; }
+  .strip img { width: 84vw; border-radius: 8px; }
+  .cols { grid-template-columns: 1fr; gap: 40px; }
+  .desc .lead { font-size: 21px; }
+  .desc p, .desc li { font-size: 16px; }
+  .info dl div { grid-template-columns: 7.5em 1fr; gap: 12px; }
+  .next-game .next-name { font-size: 22px; }
+  .press .wrap { padding-block: 40px 0; }
+  .press h1 { font-size: 30px; }
+  .press .intro { font-size: 16px; }
+  .kit { padding-top: 48px; }
+  .kit-head { gap: 16px; }
+  .kit-head .app-icon { width: 64px; }
+  .kit h2 { font-size: 20px; }
+  .dl-grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .dl-grid a { font-size: 11px; letter-spacing: 0.05em; }
   .site-footer { margin-top: 72px; }
   .site-footer .wrap { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 32px; }
   .site-footer .right { gap: 20px; }
 }
-@media (max-width: 380px) { .nav a { padding: 12px 6px; } }
+@media (max-width: 380px) { .nav a, .menu summary { padding: 12px 6px; } }

@@ -18,6 +18,7 @@ ASPECT_TOL = 0.06        # 6%: covers antialiasing and a designer's minor redraw
 
 errors = []
 OWN_LINKS = ("https://www.youtube.com/@bolidegames", "https://www.youtube.com/watch?v=6ovTwBm0Qi8",
+             "https://youtu.be/cp50UBKdyt4", "https://youtu.be/j8hbIUd0aLE",
              "https://play.google.com/store/apps/details?id=games.bolide.clancrossing")
 
 class P(HTMLParser):
@@ -61,7 +62,7 @@ for name, want in EXPECT_ASPECT.items():
             errors.append(f"{path}: full-artboard rect still present (the ground, not the mark)")
 
 for f in ("img/favicon.svg", "img/apple-touch-icon.png", "img/og.png", "img/dodgeball-vr-logo.webp",
-          "img/dodgeball-vr-menu-1600.webp", "img/dodgeball-vr-menu-800.webp",
+          "img/dodgeball-vr-vs-1600.webp", "img/dodgeball-vr-vs-800.webp",
           "img/dodgeball-vr-trailer-poster.webp", "video/dodgeball-vr-trailer-v21.mp4"):
     if not os.path.exists(f): errors.append(f"missing {f}")
 
@@ -72,18 +73,36 @@ for d, _, fs in os.walk("."):
         p = os.path.join(d, n)
         if os.path.getsize(p) > 25 * 1024 * 1024: errors.append(f"{p}: {os.path.getsize(p)/2**20:.1f} MiB, over Pages' 25 MiB file limit")
 
+# Every page: the shared menu, the footer's privacy link, a way back home, and every local
+# link or asset pointing at a file that exists (Pages serves foo.html as /foo).
+PAGES = sorted(f for f in os.listdir(".") if f.endswith(".html"))
+for f in ("index.html", "privacy.html", "clan-crossing.html", "dodgeball-vr.html", "press.html"):
+    if f not in PAGES: errors.append(f"missing {f}")
+
+def local_file(link):
+    path = link.split("#")[0].split("?")[0].lstrip("/")
+    if path == "": return "index.html"
+    if os.path.splitext(path)[1]: return path
+    return path.rstrip("/") + ".html"
+
+for f in PAGES:
+    pg = page(f)
+    for need in ("/", "/clan-crossing", "/dodgeball-vr", "/press", "/privacy", "mailto:support@bolide.games"):
+        if need not in pg.links: errors.append(f"{f}: no link to {need}")
+    for v in pg.links:
+        if v.startswith("/") and not v.startswith("//") and not os.path.exists(local_file(v)):
+            errors.append(f"{f}: {v} points at nothing ({local_file(v)} missing)")
+    txt = open(f).read()
+    if re.search(r"<script|fonts\.googleapis|fonts\.gstatic", txt): errors.append(f"{f}: script or Google Fonts reference")
+    for bad in ("discord", "twitter"):  # nothing may point at what does not exist
+        if re.search(bad, txt, re.I): errors.append(f"{f}: mentions '{bad}'")
+    # ponytail: an Apple badge appears only once the app is live; flip this when it is
+    if re.search(r"app-store-badge|apps\.apple\.com", txt): errors.append(f"{f}: App Store badge/link before the app is live")
 if os.path.exists("index.html"):
     idx = page("index.html")
     for i in ("games", "about"):
         if i not in idx.ids: errors.append(f"index.html: no id={i}")
-    if "/privacy" not in idx.links: errors.append("index.html: footer does not link /privacy")
-    if "mailto:support@bolide.games" not in idx.links: errors.append("index.html: no contact mailto")
-    for bad in ("discord", "twitter"):  # ("store" went 2026-12-08: Clan Crossing is on Google Play)
-        if re.search(bad, open("index.html").read(), re.I): errors.append(f"index.html: mentions '{bad}' (nothing may point at what does not exist)")
-if os.path.exists("privacy.html"):
-    pv = page("privacy.html")
-    if "/" not in pv.links: errors.append("privacy.html: no link back to /")
-for f in ("index.html", "privacy.html", "style.css"):
-    if os.path.exists(f) and re.search(r"<script|fonts\.googleapis|fonts\.gstatic", open(f).read()): errors.append(f"{f}: script or Google Fonts reference")
+if os.path.exists("style.css") and re.search(r"fonts\.googleapis|fonts\.gstatic", open("style.css").read()):
+    errors.append("style.css: Google Fonts reference")
 
 print("\n".join(errors) if errors else "check: ok"); sys.exit(1 if errors else 0)
