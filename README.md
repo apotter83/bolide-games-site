@@ -1,7 +1,9 @@
 # bolide.games
 
-Static site for Bolide Games. Five pages (home, `clan-crossing`, `dodgeball-vr`, `press`, `privacy`), one stylesheet, no script, no build step. Cloudflare Pages deploys `main` and serves `foo.html` as `/foo`, so never give a folder a page's name (the press downloads live in `press-kit/`, not `press/`).
+Static site for Bolide Games. Five pages and a 404 (home, `clan-crossing`, `dodgeball-vr`, `press`, `privacy`), one stylesheet, no script, no build step. Cloudflare Pages deploys `main` and serves `foo.html` as `/foo`, so never give a folder a page's name (the press downloads live in `press-kit/`, not `press/`).
 
+- **Changed `style.css`?** Bump the `?v=` on its `<link>` in every page (check.py insists they match). Browsers keep the stylesheet for 4 hours, so without it phones show new pages with old styles.
+- **New image or file:** wait for the Pages deploy to finish before opening its URL. A request that arrives earlier gets cached by the edge as whatever was there (that's how the first Play badge got stuck as a web page; it was renamed rather than purged). `404.html` makes unknown URLs a real 404 rather than the home page.
 - **Menu:** the header (with the Games dropdown, a `<details>`) and the footer are copied into every page; change them in all five. The current page's link carries `aria-current="page"`.
 - **App Store goes live:** add Apple's official badge beside the Google Play one on `clan-crossing.html` (and home), change "iPhone · coming soon", and delete the App Store rule at the end of `tools/check.py`, which blocks it until then.
 - **Dodgeball VR content** comes from the Dodgeball VR project: no price, release date, age rating, shields, personal names, tester links, or comparisons with other games until announced.

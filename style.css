@@ -22,7 +22,7 @@ a:hover, a:focus-visible { color: var(--black); }
 .label { font: 700 13px/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; }
 
 /* header */
-.site-header { border-bottom: 1px solid var(--hairline); }
+.site-header { position: relative; border-bottom: 1px solid var(--hairline); }
 .site-header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 28px 24px; }
 .brand img { width: 220px; height: auto; }
 .nav { display: flex; gap: 8px; }
@@ -115,7 +115,7 @@ a:hover, a:focus-visible { color: var(--black); }
 .get { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .get .soon { color: var(--grey); }
 .app-trailer { display: flex; justify-content: center; padding-block: 56px 104px; }
-.strip { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 32px max(var(--gutter), calc((100% - var(--content)) / 2)) 18px; scroll-padding-inline: max(var(--gutter), calc((100% - var(--content)) / 2)); }
+.strip { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 32px max(var(--gutter), calc((100% - var(--content)) / 2)) 18px; scroll-padding-inline: max(var(--gutter), calc((100% - var(--content)) / 2)); }
 .strip img { flex: 0 0 auto; width: 640px; aspect-ratio: 16 / 9; scroll-snap-align: start; background: var(--void); border-radius: 10px; }
 .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 80px; align-items: start; }
 .desc .h-display, .info .h-display { margin-bottom: 28px; }
@@ -178,17 +178,20 @@ a:hover, a:focus-visible { color: var(--black); }
   .nav a.contact { display: none; }  /* the footer has the address */
   .nav a, .menu summary { padding: 12px 9px; font-size: 12px; letter-spacing: 0.1em; }
   .menu summary::after { margin-left: 6px; }
-  .menu-list { min-width: 210px; }
+  /* on a phone the list drops as a full-width panel under the header, with big tap targets */
+  .menu { position: static; }
+  .menu-list { left: 0; right: 0; top: 100%; min-width: 0; padding: 6px 0 10px; border-top: 1px solid var(--hairline); box-shadow: 0 18px 30px rgba(0,0,0,0.18); }
+  .nav .menu-list a { padding: 16px var(--gutter); font-size: 14px; letter-spacing: 0.12em; }
   .game .link { flex-direction: row; gap: 24px; }
-  .app-head { grid-template-columns: auto 1fr; gap: 18px; margin-top: -36px; }
-  .app-icon { width: 80px; }
+  .app-head, .app-art.wide + .app-head { grid-template-columns: auto 1fr; gap: 20px 18px; margin-top: 22px; }
+  .app-icon { width: 84px; }
   .app-head h1 { font-size: 27px; }
   .app-head .sub { margin: 4px 0 8px; font-size: 16px; }
   .app-head .by { font-size: 11px; letter-spacing: 0.1em; }
   .get { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
   .store-badge img { width: 168px; }
   .app-trailer { padding-block: 28px 52px; }
-  .strip { gap: 12px; padding-top: 20px; }
+  .strip { gap: 16px; padding-top: 20px; }
   .strip img { width: 84vw; border-radius: 8px; }
   .cols { grid-template-columns: 1fr; gap: 40px; }
   .desc .lead { font-size: 21px; }

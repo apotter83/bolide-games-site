@@ -76,8 +76,12 @@ for d, _, fs in os.walk("."):
 # Every page: the shared menu, the footer's privacy link, a way back home, and every local
 # link or asset pointing at a file that exists (Pages serves foo.html as /foo).
 PAGES = sorted(f for f in os.listdir(".") if f.endswith(".html"))
-for f in ("index.html", "privacy.html", "clan-crossing.html", "dodgeball-vr.html", "press.html"):
+for f in ("index.html", "privacy.html", "clan-crossing.html", "dodgeball-vr.html", "press.html", "404.html"):
     if f not in PAGES: errors.append(f"missing {f}")
+
+# Browsers keep style.css for hours (the zone's browser cache TTL), so a changed stylesheet
+# needs a new ?v= on every page at once, or phones show new pages with the old styles.
+STYLE = re.search(r'href="(/style\.css[^"]*)"', open("index.html").read()).group(1) if os.path.exists("index.html") else ""
 
 def local_file(link):
     path = link.split("#")[0].split("?")[0].lstrip("/")
@@ -93,6 +97,8 @@ for f in PAGES:
         if v.startswith("/") and not v.startswith("//") and not os.path.exists(local_file(v)):
             errors.append(f"{f}: {v} points at nothing ({local_file(v)} missing)")
     txt = open(f).read()
+    css = re.findall(r'href="(/style\.css[^"]*)"', txt)
+    if css != [STYLE]: errors.append(f"{f}: stylesheet {css} != {STYLE} (bump ?v= on every page together)")
     if re.search(r"<script|fonts\.googleapis|fonts\.gstatic", txt): errors.append(f"{f}: script or Google Fonts reference")
     for bad in ("discord", "twitter"):  # nothing may point at what does not exist
         if re.search(bad, txt, re.I): errors.append(f"{f}: mentions '{bad}'")
