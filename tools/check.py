@@ -19,7 +19,8 @@ ASPECT_TOL = 0.06        # 6%: covers antialiasing and a designer's minor redraw
 errors = []
 OWN_LINKS = ("https://www.youtube.com/@bolidegames", "https://www.youtube.com/watch?v=6ovTwBm0Qi8",
              "https://youtu.be/cp50UBKdyt4", "https://youtu.be/j8hbIUd0aLE",
-             "https://play.google.com/store/apps/details?id=games.bolide.clancrossing")
+             "https://play.google.com/store/apps/details?id=games.bolide.clancrossing",
+             "https://apps.apple.com/app/id6843341355")
 
 class P(HTMLParser):
     def __init__(s): super().__init__(); s.ids=set(); s.title=False; s.lang=None; s.links=[]
@@ -102,8 +103,6 @@ for f in PAGES:
     if re.search(r"<script|fonts\.googleapis|fonts\.gstatic", txt): errors.append(f"{f}: script or Google Fonts reference")
     for bad in ("discord", "twitter"):  # nothing may point at what does not exist
         if re.search(bad, txt, re.I): errors.append(f"{f}: mentions '{bad}'")
-    # ponytail: an Apple badge appears only once the app is live; flip this when it is
-    if re.search(r"app-store-badge|apps\.apple\.com", txt): errors.append(f"{f}: App Store badge/link before the app is live")
 if os.path.exists("index.html"):
     idx = page("index.html")
     for i in ("games", "about"):
