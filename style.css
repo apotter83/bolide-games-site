@@ -209,6 +209,6 @@ a:hover, a:focus-visible { color: var(--black); }
   .dl-grid a { font-size: 11px; letter-spacing: 0.05em; }
   .site-footer { margin-top: 72px; }
   .site-footer .wrap { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 32px; }
-  .site-footer .right { gap: 20px; }
+  .site-footer .right { gap: 10px 20px; flex-wrap: wrap; }
 }
 @media (max-width: 380px) { .nav a, .menu summary { padding: 12px 6px; } }
