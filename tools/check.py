@@ -20,7 +20,7 @@ errors = []
 OWN_LINKS = ("https://www.youtube.com/@bolidegames", "https://www.youtube.com/watch?v=6ovTwBm0Qi8",
              "https://youtu.be/cp50UBKdyt4", "https://youtu.be/j8hbIUd0aLE",
              "https://play.google.com/store/apps/details?id=games.bolide.clancrossing",
-             "https://apps.apple.com/app/id6843341355")
+             "https://apps.apple.com/app/id6843341355", "https://www.instagram.com/bolide.games/")
 
 class P(HTMLParser):
     def __init__(s): super().__init__(); s.ids=set(); s.title=False; s.lang=None; s.links=[]
@@ -64,7 +64,7 @@ for name, want in EXPECT_ASPECT.items():
 
 for f in ("img/favicon.svg", "img/apple-touch-icon.png", "img/og.png", "img/dodgeball-vr-logo.webp",
           "img/dodgeball-vr-vs-1600.webp", "img/dodgeball-vr-vs-800.webp",
-          "img/dodgeball-vr-trailer-poster.webp", "video/dodgeball-vr-trailer-v21.mp4"):
+          "img/dodgeball-vr-trailer-poster-v24.webp", "video/dodgeball-vr-trailer-v24.mp4"):
     if not os.path.exists(f): errors.append(f"missing {f}")
 
 # Cloudflare Pages refuses any single file over 25 MiB (the raw 1080p60 trailer was 30 MB).
