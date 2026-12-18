@@ -17,7 +17,7 @@ EXPECT_ASPECT = {
 ASPECT_TOL = 0.06        # 6%: covers antialiasing and a designer's minor redraw, not an untrimmed box
 
 errors = []
-OWN_LINKS = ("https://www.youtube.com/@bolidegames", "https://www.youtube.com/watch?v=6ovTwBm0Qi8",
+OWN_LINKS = ("https://www.youtube.com/@bolidegames", "https://youtu.be/HNY5BHU6tcs",
              "https://youtu.be/cp50UBKdyt4", "https://youtu.be/j8hbIUd0aLE",
              "https://play.google.com/store/apps/details?id=games.bolide.clancrossing",
              "https://apps.apple.com/app/id6843341355", "https://www.instagram.com/bolide.games/")
